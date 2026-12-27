@@ -1,0 +1,17 @@
+{
+  "name": "keepscommunity",
+  "version": "1.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Keeps Community: a board, shared tasks, bookings and decisions for a house that people share.",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler d1 migrations apply keeps-community-dev --local -c wrangler.dev.jsonc && wrangler dev -c wrangler.dev.jsonc --port 8787",
+    "sample": "node scripts/build-sample.mjs && wrangler dev -c wrangler.sample.jsonc --port 8788",
+    "setup": "wrangler d1 migrations apply keeps-community --remote && wrangler deploy",
+    "deploy": "wrangler d1 migrations apply keeps-community --remote && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

@@ -1,0 +1,16 @@
+Keeps Community
+Copyright (C) 2026 Swamp Kitten LLC
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file for details.
+
+Other people's work included here:
+
+- public/fonts/bricolage.woff2 is Bricolage Grotesque, Copyright 2022 The Bricolage Grotesque Project Authors, SIL Open Font License 1.1 (public/fonts/OFL-bricolage-grotesque.txt).
+- public/fonts/geist.woff2 is Geist, Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1 (public/fonts/OFL-geist.txt).
+
+Our own parts from other Keeps products, also AGPL-3.0:
+
+- public/base.css and public/kw/ (the Keeps Watch sign-in form, used only while KEEPS_WATCH is on) come from Keeps Design and Keeps Watch, Copyright (C) 2026 Swamp Kitten LLC.
+
+All names, houses, posts and pictures in public/sample.js, public/sample-news/, sample/ and test/ are made up.

@@ -1,0 +1,12 @@
+{
+  // For "npm run dev" on your own computer only. No email goes out: the code shows on the screen. Never deploy this file.
+  "name": "keeps-community-dev",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/keepswatch/*", "/service/*", "/news/*", "/stay/*", "/signin", "/signin/open"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "keeps-community-dev", "database_id": "local", "migrations_dir": "migrations" }],
+  "vars": {
+    "APP_HOST": "app.localhost", "MY_HOST": "my.localhost", "HOUSE_NAME": "Sample House", "MAIL_MODE": "demo", "SIGNIN_OPEN": "on", "KEEPS_WATCH": "off",
+    "OWNER_EMAILS": "you@example.com", "CODE_PEPPER": "only-for-your-computer", "LIMIT_KEY": "only-for-your-computer"
+  }
+}

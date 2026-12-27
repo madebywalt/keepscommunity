@@ -1,0 +1,45 @@
+{
+  // Keeps Community on Cloudflare Workers and D1. Fill in every value marked <...>. The README has the steps.
+  "name": "keeps-community",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/keepswatch/*", "/service/*", "/news/*", "/stay/*", "/signin", "/signin/open"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "keeps-community", "database_id": "<your D1 database id>", "migrations_dir": "migrations" }
+  ],
+  // Your two addresses, on a domain in your Cloudflare account. Use the same two in APP_HOST and MY_HOST below.
+  "routes": [{ "pattern": "<app.your-domain>", "custom_domain": true }, { "pattern": "<my.your-domain>", "custom_domain": true }],
+  "vars": {
+    "APP_HOST": "<app.your-domain>",
+    "MY_HOST": "<my.your-domain>",
+    // The first name of your house. You can change it later in Settings.
+    "HOUSE_NAME": "<the name of your house>",
+    // "live" sends email through Resend (secret RESEND_API_KEY). "demo" shows the code on the screen, and works only on localhost.
+    "MAIL_MODE": "live",
+    // The name and address that emails come from. Put in your own, and keep the < > around the address.
+    "MAIL_FROM": "Maple House <hello@example.com>",
+    // Your own pages and address for questions. Empty: the app shows none.
+    "TERMS_URL": "",
+    "PRIVACY_URL": "",
+    "CONTACT_EMAIL": "",
+    // "off" closes the sign-in for everyone.
+    "SIGNIN_OPEN": "on",
+    // The parts below belong to the hosted service. Leave them as they are.
+    "KEEPS_WATCH": "off",
+    "KW_API": "",
+    "KW_APP_ID": "",
+    "WAS_HOURS": "720",
+    "COMPANY_STATES": "off",
+    "HOUSE_BASE": "",
+    "SIGNUP_PAY": "off",
+    "SIGNUP_LIVE": "off",
+    "DELETE_ENDED": "off"
+  },
+  // Every hour: deletes old codes, sign-in counters, closed invites and ended sessions.
+  "triggers": { "crons": ["23 * * * *"] },
+  // Secrets, never in this file: OWNER_EMAILS, RESEND_API_KEY, CODE_PEPPER and LIMIT_KEY (both random).
+  "workers_dev": false,
+  "preview_urls": false,
+  // Only the error lines that src/util.js writes. No request logs, because they hold network addresses.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}
